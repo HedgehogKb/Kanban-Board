@@ -1,9 +1,6 @@
 package com.hedgehogkb;
 
-/**
- * Hello world!
- *
- */
+
 public class App 
 {
     public static void main( String[] args )
@@ -20,6 +17,15 @@ public class App
             bucket.addItem(item);
         }
 
-        bucket.printItems();
+        //bucket.printItems();
+        int bucketCount = 3;
+
+        KanbanBoard board = new KanbanBoard();
+        for (int i = 0; i < bucketCount; i++) {
+            board.addBucket(new Bucket());
+        }
+
+        KanbanDisplay display = new KanbanDisplay(board);
+        display.setVisibility(true);
     }
 }
