@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.ComponentEvent;
 import java.awt.event.ComponentListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -37,6 +39,7 @@ public class KanbanDisplay {
         frame.add(panel);
 
         addComponentListeners();
+        addInputListeners();
     }
 
     public KanbanDisplay(KanbanBoard board) {
@@ -60,17 +63,45 @@ public class KanbanDisplay {
             }
 
             @Override
-            public void componentMoved(ComponentEvent e) {
+            public void componentMoved(ComponentEvent e) {}
+
+            @Override
+            public void componentShown(ComponentEvent e) {}
+
+            @Override
+            public void componentHidden(ComponentEvent e) {}
+        });
+    }
+
+    public void addInputListeners() {
+        panel.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {}
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                System.out.println(e.getButton());
+                System.out.println((board.checkCollision(e.getX(), e.getY(), width, height) != null));
             }
 
             @Override
-            public void componentShown(ComponentEvent e) {
-            }
+            public void mouseReleased(MouseEvent e) {}
 
             @Override
-            public void componentHidden(ComponentEvent e) {
+            public void mouseEntered(MouseEvent e) {}
+
+            @Override
+            public void mouseExited(MouseEvent e) {}
+        });
+
+        panel.addMouseWheelListener(e -> {
+            System.out.println("scrolling");
+            Bucket hoveringbucket = board.checkCollision(e.getX(), e.getY(), width, height);
+            if (hoveringbucket != null) {
+                if (hoveringbucket.scrollBucket(e.getPreciseWheelRotation(), height)) {
+                    panel.repaint();
+                }
             }
-            
         });
     }
 }

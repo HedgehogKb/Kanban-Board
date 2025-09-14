@@ -21,8 +21,13 @@ public class App
         int bucketCount = 3;
 
         KanbanBoard board = new KanbanBoard();
+        board.addBucket(bucket);
         for (int i = 0; i < bucketCount; i++) {
-            board.addBucket(new Bucket());
+            Bucket curBucket = new Bucket();
+            for (int v = 0; v < (int) (Math.random() * 20); v++) {
+                curBucket.addItem(new BoardItem());
+            }
+            board.addBucket(curBucket);
         }
 
         KanbanDisplay display = new KanbanDisplay(board);
